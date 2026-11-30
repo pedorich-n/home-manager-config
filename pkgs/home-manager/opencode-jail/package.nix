@@ -158,6 +158,8 @@ let
         # Nix builder is outside of jail, so we need to let its socket inside
         (bind.try-ro "/nix/var/nix/daemon-socket/socket")
         (set-env-quoted "NIX_REMOTE" "daemon")
+        # Additional nix envs
+        (try-fwd-env "NIX_PATH")
       ];
 
       # Some default packages expected by Opencode.

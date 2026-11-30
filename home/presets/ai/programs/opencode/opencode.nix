@@ -65,6 +65,9 @@ in
     enable = lib.mkDefault true;
     mutableSettings = lib.mkDefault true;
     enableMcpIntegration = lib.mkDefault true;
+    skills = {
+      nix = ./skills/nix.md;
+    };
 
     settings = {
       permissions = lib.mkMerge [
