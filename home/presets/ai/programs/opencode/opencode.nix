@@ -90,6 +90,9 @@ in
             (opencodeLib.mkExternalDirectoryPermissions {
               path = "/nix/store/*";
             })
+            (opencodeLib.mkExternalDirectoryPermissions {
+              path = "~/.local/share/opencode";
+            })
             (opencodeLib.mkShellPermission {
               command = "dd *";
               effect = "deny";
