@@ -35,7 +35,7 @@
       " Show linenumbers
       set number
 
-      " Enable syntax highligting
+      " Enable syntax highlighting
       syntax on
 
       " Don't wrap long lines

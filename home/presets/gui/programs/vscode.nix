@@ -133,7 +133,7 @@ in
 
       userSettings =
         let
-          globalSettins = {
+          globalSettings = {
             "update.mode" = "none";
           };
 
@@ -289,7 +289,7 @@ in
           };
 
         in
-        globalSettins
+        globalSettings
         // editorSettings
         // filesSettings
         // nixSettings

@@ -8,7 +8,7 @@ let
   nixPkg = pkgs.nix;
   nixApps = with pkgs; [
     nixd # A better NIX language server
-    nix-tree # Interative NIX depdencey graph
+    nix-tree # Interactive NIX depdencey graph
     nixPkg # NIX itself
     nixpkgs-fmt # NIX code formatter
     nixfmt # Official NIX code formatter

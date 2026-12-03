@@ -2,7 +2,7 @@
   inputs,
   pkgs,
   lib,
-  opencode, # Explicit arg, so that it's overrideable
+  opencode, # Explicit arg, so that it's overridable
   extraPermissions ? _: [ ],
   extraGitSettings ? { },
 }:
