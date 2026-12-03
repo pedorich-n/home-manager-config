@@ -45,7 +45,7 @@ in
         ZSH_TAB_TITLE_DEFAULT_DISABLE_PREFIX=true
       '')
       (lib.mkOrder 1200 ''
-        set +o histexpand # Disable history expantion (annying exclamantion mark behaviour)
+        set +o histexpand # Disable history expansion (annying exclamation mark behaviour)
 
         zstyle ':completion:*' menu yes select _complete _ignored _approximate _files
 

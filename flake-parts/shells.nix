@@ -5,7 +5,7 @@
     {
       /*
         Loads all shells from ../shells folder.
-        Expected format of a shell: attrset containg derivations in a file
+        Expected format of a shell: attrset containing derivations in a file
         So one file can contain multiple shells
       */
       devShells = lib.pipe ../shells [
