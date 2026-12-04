@@ -11,6 +11,7 @@
       # keep-sorted start
       curl # HTTP client
       dig # DNS lookup utility
+      file # Program that shows the type of files
       gdu # Fast disk usage analyser
       gnused # GNU Stream EDitor
       tree # Recursive directory listing
