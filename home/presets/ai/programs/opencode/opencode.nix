@@ -142,7 +142,7 @@ in
       ];
 
       plugins = [
-        "oh-my-opencode-slim@latest"
+        "oh-my-opencode-slim@3.0.8"
         "@slkiser/opencode-quota@latest"
         {
           package = "opencode-handoff@latest";
