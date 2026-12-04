@@ -12,7 +12,6 @@
     fzf.enable = lib.mkDefault true; # Command-line fuzzy finder
     git.enable = lib.mkDefault true; # Distributed version control system
     htop.enable = lib.mkDefault true; # Interactive resource monitor
-    keychain.enable = lib.mkDefault true; # ssh-agent and/or gpg-agent between logins
     less.enable = lib.mkDefault true; # Interactive text-files viewer
     man.enable = lib.mkDefault true; # Man pages reader
     ripgrep.enable = lib.mkDefault true; # Fast grep replacement (regex search in content)
