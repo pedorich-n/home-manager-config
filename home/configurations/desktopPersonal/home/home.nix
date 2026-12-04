@@ -12,6 +12,7 @@
     };
 
     packages = with pkgs; [
+      just
       jquake
       opentofu
       tofu-ls

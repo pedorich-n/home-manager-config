@@ -11,10 +11,9 @@
       # keep-sorted start
       curl # HTTP client
       dig # DNS lookup utility
+      file # Program that shows the type of files
       gdu # Fast disk usage analyser
       gnused # GNU Stream EDitor
-      jq # Command-line JSON processor
-      just # Handy tool to save and run project-specific commands.
       tree # Recursive directory listing
       # keep-sorted end
     ];

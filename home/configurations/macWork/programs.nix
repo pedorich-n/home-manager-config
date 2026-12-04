@@ -17,9 +17,12 @@
       package = pkgs.jdk17;
     };
 
-    keychain.keys = [
-      "risk_engineering"
-      config.programs.git.signing.key
-    ];
+    keychain = {
+      enable = true;
+      keys = [
+        "risk_engineering"
+        config.programs.git.signing.key
+      ];
+    };
   };
 }
