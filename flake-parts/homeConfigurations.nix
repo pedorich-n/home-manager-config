@@ -5,12 +5,15 @@
       system = "x86_64-linux";
       withSharedModules = true;
       presets = [
+        # keep-sorted start
+        "ai"
         "common"
-        "standalone"
         "gui"
         "linux"
+        "nix-dev"
         "secrets"
-        "ai"
+        "standalone"
+        # keep-sorted end
       ];
     };
 
@@ -18,12 +21,15 @@
       system = "x86_64-linux";
       withSharedModules = true;
       presets = [
+        # keep-sorted start
+        "ai"
         "common"
-        "standalone"
         "gui"
         "linux"
+        "nix-dev"
         "secrets"
-        "ai"
+        "standalone"
+        # keep-sorted end
       ];
     };
 
@@ -31,12 +37,15 @@
       system = "aarch64-darwin";
       withSharedModules = true;
       presets = [
+        # keep-sorted start
+        "ai"
         "common"
-        "standalone"
         "gui"
         "mac"
+        "nix-dev"
         "secrets"
-        "ai"
+        "standalone"
+        # keep-sorted end
       ];
     };
 
@@ -44,9 +53,12 @@
       system = "x86_64-linux";
       withSharedModules = true;
       presets = [
+        # keep-sorted start
         "common"
-        "standalone"
         "linux"
+        "nix-dev"
+        "standalone"
+        # keep-sorted end
       ];
     };
   };
