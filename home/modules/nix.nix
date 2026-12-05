@@ -1,28 +1,24 @@
 {
   inputs,
+  config,
   pkgs,
   lib,
   ...
 }:
 let
-  nixPkg = pkgs.nix;
-  nixApps = with pkgs; [
-    nixd # A better NIX language server
-    nix-tree # Interactive NIX depdencey graph
-    nixPkg # NIX itself
-    nixpkgs-fmt # NIX code formatter
-    nixfmt # Official NIX code formatter
-  ];
+  nixPkg = config.nix.package;
 in
 {
-  home = {
-    packages = nixApps;
-  };
+  home.packages = [
+    nixPkg
+  ];
 
   nix = {
-    package = lib.mkDefault nixPkg;
+    package = lib.mkDefault pkgs.nix;
 
-    registry = lib.mkDefault { nixpkgs.flake = inputs.nixpkgs; };
+    registry = lib.mkDefault {
+      nixpkgs.flake = inputs.nixpkgs;
+    };
 
     nixPath = lib.mkDefault [
       "nixpkgs=${pkgs.path}"
@@ -37,7 +33,7 @@ in
           ];
           log-lines = 50;
         }
-        (lib.mkIf (lib.versionAtLeast nixPkg.version "2.26") {
+        (lib.mkIf (lib.versionAtLeast (lib.getVersion nixPkg) "2.26") {
           # See https://nix.dev/manual/nix/2.26/command-ref/conf-file.html#conf-allow-dirty-locks
           allow-dirty-locks = true;
         })
