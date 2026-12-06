@@ -48,18 +48,5 @@
         # keep-sorted end
       ];
     };
-
-    wslPersonal = {
-      system = "x86_64-linux";
-      withSharedModules = true;
-      presets = [
-        # keep-sorted start
-        "common"
-        "linux"
-        "nix-dev"
-        "standalone"
-        # keep-sorted end
-      ];
-    };
   };
 }
