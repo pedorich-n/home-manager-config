@@ -91,7 +91,7 @@ in
               path = "/nix/store/*";
             })
             (opencodeLib.mkExternalDirectoryPermissions {
-              path = "~/.local/share/opencode";
+              path = "~/.local/share/opencode/*";
             })
             (opencodeLib.mkShellPermission {
               command = "dd *";
