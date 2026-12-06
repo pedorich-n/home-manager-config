@@ -7,6 +7,9 @@
   home = {
     stateVersion = lib.mkDefault "26.05";
 
+    # Make programs use XDG directories for their config files
+    preferXdgDirectories = lib.mkDefault true;
+
     packages = with pkgs; [
       # keep-sorted start
       curl # HTTP client
