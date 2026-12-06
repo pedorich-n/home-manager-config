@@ -5,7 +5,7 @@
 }:
 {
   home = {
-    stateVersion = lib.mkDefault "26.05";
+    stateVersion = lib.mkDefault "26.11";
 
     # Make programs use XDG directories for their config files
     preferXdgDirectories = lib.mkDefault true;
