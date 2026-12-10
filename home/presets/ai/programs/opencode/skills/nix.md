@@ -1,6 +1,6 @@
 ---
 name: nix
-description: Load once when a session starts touching .nix files or flakes.
+description: Use before any nix work - creating or editing .nix or flake.nix files, running nix build/eval/check/develop/run, or debugging flake or module errors.
 ---
 
 # Skill: Nix
@@ -49,6 +49,17 @@ description: Load once when a session starts touching .nix files or flakes.
   values (`opt = lib.fn "x";`) and `let` bindings take full expressions
   and stay unparenthesized.
 
+## Look it up, don't guess
+
+- Before writing an option or attribute path, confirm it exists. Use the
+  `nix` MCP server for packages, options, and channels, or read the module
+  that declares it. Home Manager and NixOS namespaces differ (`programs.*`
+  vs `services.*`), and the same feature often has both.
+- Confirm flake outputs before building: `nix flake show`, or
+  `nix eval .#attr --apply builtins.attrNames` to list an attrset's keys.
+- Prefer live lookup over memory whenever a package version, option name,
+  or channel is involved; the answer changes with nixpkgs.
+
 ## Module system errors
 
 - `The option '...' does not exist. Definition values: ...` - the option
@@ -63,6 +74,20 @@ description: Load once when a session starts touching .nix files or flakes.
   `Use lib.mkForce value or lib.mkDefault value to change the priority`
   Pick `mkDefault` for the shared module, `mkForce` for the side that
   must win. Do not delete the other definition to end the conflict.
+
+## Type and shape errors
+
+- `A definition for option '...' is not of type '...'`,
+  `value is a string while a set was expected`, or
+  `cannot coerce a list to a string` mean the expression has the wrong
+  shape, not a wrong value. Read the expected type in the message and fix
+  the expression.
+- Do not paper over it with `toString`, `builtins.toString`, or
+  `map toString`: a list option given a string becomes a one-element list
+  that fails later, and a stringified attrset loses its data.
+- The shape must match everywhere: `lib.optional` produces a list while
+  `lib.optionalString` produces a string, and lists of strings, lists of
+  attrsets, and single values are not interchangeable.
 
 ## Flakes and evaluation
 
@@ -90,3 +115,8 @@ on unlocked flake reference ... (use --impure to override)`; prefer
 - `infinite recursion encountered` is usually self-reference: an overlay
   reading `final` or `pkgs` where `prev` is meant, or an option defined in
   terms of itself.
+- `error: builder for '/nix/store/...drv' failed with exit code 1` hides
+  the real output. Re-run with `-L` / `--print-build-logs`, or read
+  `nix log <drv>`, and fix from that output instead of guessing.
+- The wrapper error looks the same for compiler errors, failing tests, and
+  missing dependencies; only the log tells which one it is.
