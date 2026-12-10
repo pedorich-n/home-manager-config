@@ -14,7 +14,7 @@
     };
 
     nixPath = [
-      "nixpkgs=${pkgs.path}"
+      "nixpkgs=${inputs.nixpkgs.outPath}"
     ];
 
     settings = lib.mkMerge [
