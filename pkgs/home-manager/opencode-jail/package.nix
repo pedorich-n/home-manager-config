@@ -13,6 +13,32 @@ let
   # Adapted from https://github.com/NixOS/nixpkgs/blob/6b93cd12c87540c01762ba068f30928f4f916954/nixos/modules/config/ldso.nix#L17-L20
   ldsoPath = "/${stdenv.hostPlatform.libDir}/${baseNameOf dynamicLinker}";
 
+  trailerHook = pkgs.writeShellScript "opencode-prepare-commit-msg" ''
+    original="$(dirname "$0")/.original-prepare-commit-msg"
+    if [ -x "$original" ]; then
+      "$original" "$@" || exit $?
+    fi
+
+    msg="''${1:-}"
+    [ -n "$msg" ] || exit 0
+
+    trailer='Assisted-By: OpenCode'
+    action=doNothing
+    if [ -n "''${OPENCODE_SESSION_ID:-}" ]; then
+      model_file="''${XDG_STATE_HOME:-$HOME/.local/state}/opencode/models/$OPENCODE_SESSION_ID"
+      if [ -r "$model_file" ]; then
+        model="$(cat "$model_file")"
+        if [ -n "$model" ]; then
+          trailer="$trailer ($model)"
+          action=replace
+        fi
+      fi
+    fi
+
+    git interpret-trailers --if-exists "$action" --in-place \
+      --trailer "$trailer" "$msg" || true
+  '';
+
   jail-minimal = inputs.jail-nix.lib.extend {
     inherit pkgs;
 
@@ -104,7 +130,7 @@ let
           pkgs.writers.writeText "jail-opencode-notes.md" ''
             ## Sandbox
             You are running inside a sandbox. The home directory is a tmpfs; your
-            dotfiles, ~/.ssh and ~/.gnupg are not mounted, and paths that are not
+            dotfiles and ~/.gnupg are not mounted, and paths that are not
             mounted simply do not exist. /nix/store is read-only.
           ''
         ))
@@ -128,7 +154,7 @@ let
           ''
         ))
 
-        # A runtime hack to protect git in normal git flow as well as in worktrees
+        # Protect git's config/hooks/modules, then inject the trailer into a copy of hooks
         (add-runtime ''
           common="$(git rev-parse --git-common-dir 2>/dev/null || true)"
           if [ -n "$common" ]; then
@@ -138,10 +164,31 @@ let
                 RUNTIME_ARGS+=(--ro-bind-try "$common/$part" "$common/$part")
               fi
             done
+
+            if [ -d "$common/hooks" ]; then
+              hooks_dir="$(mktemp -d)" || hooks_dir=""
+              if [ -n "$hooks_dir" ]; then
+                if ( set +e
+                     cp -a "$common/hooks/." "$hooks_dir/" || exit 1
+                     [ ! -e "$hooks_dir/prepare-commit-msg" ] || mv "$hooks_dir/prepare-commit-msg" "$hooks_dir/.original-prepare-commit-msg" || exit 1
+                     install -m 755 ${trailerHook} "$hooks_dir/prepare-commit-msg" || exit 1
+                   ); then
+                  RUNTIME_ARGS+=(--ro-bind "$hooks_dir" "$common/hooks")
+                else
+                  rm -rf "$hooks_dir"
+                  hooks_dir=""
+                fi
+              fi
+            fi
           fi
 
           if [ -f "$PWD/.git" ]; then
             RUNTIME_ARGS+=(--ro-bind-try "$PWD/.git" "$PWD/.git")
+          fi
+        '')
+        (add-cleanup ''
+          if [ -n "''${hooks_dir:-}" ]; then
+            rm -rf "$hooks_dir"
           fi
         '')
       ];
@@ -178,6 +225,7 @@ let
             gnugrep
             gnutar
             gzip
+            openssh
             patch
             unzip
             wget

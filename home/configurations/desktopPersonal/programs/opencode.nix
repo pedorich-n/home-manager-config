@@ -49,6 +49,17 @@ let
           ''
         ))
 
+        (bind-pkg "/opencode/instructions/git.md" (
+          pkgs.writers.writeText "jail-opencode-git-notes.md" ''
+            ## Git
+
+            Your commits are authored as ${config.programs.git.settings.user.name} <${config.programs.git.settings.user.email}>,
+            signed with the dedicated SSH key at `~/.ssh/opencode_signing_key`, and get an
+            `Assisted-By: OpenCode (<provider>/<model>)` trailer appended automatically. Don't
+            configure the git identity or signing yourself, and don't add that trailer manually.
+          ''
+        ))
+
         # KDE: desktop notifications and focusing the terminal window
         (compose [
           (dbus {
@@ -79,6 +90,8 @@ let
 in
 {
   xdg.configFile = {
+    "opencode/plugins/assisted-by/index.ts".source = ./opencode/assisted-by.ts;
+
     "opencode/opencode-notifier.json".text = builtins.toJSON {
       notification = true;
       sound = false;
@@ -125,6 +138,7 @@ in
     settings = {
       plugins = [
         "@plannotator/opencode@latest"
+        "${config.home.homeDirectory}/.config/opencode/plugins/assisted-by"
       ];
       instructions = [
         "/opencode/instructions/*.md"
