@@ -61,16 +61,16 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797075989,
+        "lastModified": 1797078615,
         "narHash": "sha256-RESmBhq17zplbkCnimvQxuFTPF/GnovPWj4+KaIESD4=",
-        "ref": "refs/heads/oc-improvements",
-        "rev": "89a3bc5290286675a824546581af8cd4513491e3",
-        "revCount": 15,
+        "ref": "refs/heads/main",
+        "rev": "6480b3616f0cbb331694d6db1bee60d4f0b233db",
+        "revCount": 14,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
       "original": {
-        "ref": "refs/heads/oc-improvements",
+        "ref": "refs/heads/main",
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       }
