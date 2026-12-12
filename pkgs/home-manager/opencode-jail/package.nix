@@ -166,7 +166,7 @@ let
             done
 
             if [ -d "$common/hooks" ]; then
-              hooks_dir="$(mktemp -d)" || hooks_dir=""
+              hooks_dir="$(mkdir -p /tmp/opencode && mktemp -d /tmp/opencode/hooks.XXXXXX)" || hooks_dir=""
               if [ -n "$hooks_dir" ]; then
                 if ( set +e
                      cp -a "$common/hooks/." "$hooks_dir/" || exit 1

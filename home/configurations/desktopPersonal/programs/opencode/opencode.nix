@@ -23,6 +23,8 @@ let
     '';
   };
 
+  signingKey = config.sops.secrets."git/opencode_signing.pem".path;
+
   opencode = pkgs.opencode-jail.override {
     extraGitSettings = {
       inherit (config.programs.git.settings) credential pull submodule;
@@ -41,7 +43,29 @@ let
         (try-fwd-env "OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS")
         (bind.try-ro "$HOME/Projects")
         (bind.try-rw "$HOME/.local/share/plannotator")
-        (try-ro-bind config.sops.secrets."git/opencode_signing.pem".path (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
+        (try-ro-bind signingKey (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
+
+        # ssh-keygen refuses to sign with a PKCS#8 key unless the public half
+        # sits next to it as `<key>.pub`, so derive it on the host at launch.
+        (add-runtime ''
+          signing_pub=""
+          if [ -r ${lib.escapeShellArg signingKey} ]; then
+            signing_pub="$(mkdir -p /tmp/opencode && mktemp /tmp/opencode/signing.pub.XXXXXX)" || signing_pub=""
+            if [ -n "$signing_pub" ]; then
+              if ${lib.getExe' pkgs.openssh "ssh-keygen"} -y -f ${lib.escapeShellArg signingKey} > "$signing_pub"; then
+                RUNTIME_ARGS+=(--ro-bind "$signing_pub" "$HOME/.ssh/opencode_signing_key.pub")
+              else
+                rm -f "$signing_pub"
+                signing_pub=""
+              fi
+            fi
+          fi
+        '')
+        (add-cleanup ''
+          if [ -n "''${signing_pub:-}" ]; then
+            rm -f "$signing_pub"
+          fi
+        '')
         (add-pkg-deps [
           config.programs.gh.package
           pkgs.plannotator
