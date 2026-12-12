@@ -98,7 +98,7 @@ let
 in
 {
   xdg.configFile = {
-    "opencode/plugins/assisted-by/index.ts".source = ./opencode/assisted-by.ts;
+    "opencode/plugins/assisted-by.ts".source = ./assisted-by-plugin.ts;
 
     "opencode/opencode-notifier.json".text = builtins.toJSON {
       notification = true;
@@ -146,7 +146,6 @@ in
     settings = {
       plugins = [
         "@plannotator/opencode@latest"
-        "${config.home.homeDirectory}/.config/opencode/plugins/assisted-by"
       ];
       instructions = [
         "/opencode/instructions/*.md"
