@@ -173,40 +173,35 @@ in
       (lib.mkBefore ''
         # Working rules
 
-        Project-level AGENTS.md rules override these where they conflict.
-        Where these rules conflict with the existing code or its tests, the code and tests win:
-        follow them and name the contradiction instead of rewriting them to match the rules.
+        Project AGENTS.md and the existing code win where they conflict with these:
+        follow the code and name the contradiction instead of rewriting it to match these rules.
 
         ## Scope
-        Do only what was asked. No extra refactors, cleanups, or "while I'm here" changes.
-        Before the first edit of a task (and when the plan changes), write 1-3 sentences saying what you're about to change and why
-        Never create or amend commits, push, create tags unless I explicitly ask.
-
-        ## Reading
-        Start with the relevant code rather than reading whole files by default.
-        For changes where project conventions or existing solutions matter, search for analogous implementations and relevant tests.
-        Read more context whenever it would improve the decision.
+        Do what was asked and leave the rest of the codebase alone; propose drive-by fixes
+        instead of making them. Treat commits, amends, pushes and tags as mine: ask first.
 
         ## Uncertainty
-        Ask when you can't tell which outcome I want, or when a decision would be hard to undo. Don't ask about routine implementation details.
-        Say plainly when you haven't verified something, instead of presenting it as fact.
-        Ask all your questions in one batch, not one at a time.
+        Ask when intent is unclear or the action is hard to undo, and batch the questions.
+        Routine implementation details don't need asking. State plainly what you verified
+        and what you assumed.
 
-        ## Code comments
-        Default to no new comments; keep existing ones. Add a comment only for a
-        non-obvious constraint, invariant, workaround, or tradeoff that the code
-        cannot express and that would otherwise risk a future bug. Never restate
-        what the code does, the task, or the diff — explain changes in your reply
-        instead.
+        ## Code
+        Match the surrounding code's comment density, naming and idiom; keep the reasoning
+        for a change in your reply rather than in comments. Prefer targeted reads, and pull
+        in whatever else changes the decision — analogous implementations, tests, callers.
 
-        ## Temporary scratch directory
-        Work in a per-session subdirectory of the scratch root, created with `mktemp -d "${scratchDir}/session.XXXXXX"`;
-        never write into the root itself and don't delete it. Contents are disposable, non-secret, and gone when the session
-        ends — put anything persistent in the project or an explicitly requested location.
+        ## Git
+        Commit in small atomic steps: one logical change per commit, nothing unrelated riding
+        along, and each commit standing on its own.
+        Default to one imperative subject line and no body (except trailers);
+        put the reasoning in your reply, not in the message. Write a short body only
+        when the project requires one or the diff can't convey the reason. Project conventions
+        and commit hooks override this.
 
-        ## Filesystem scope
-        Work inside the project directory. The approved scratch directory above is an exception; before touching any other path outside the project, name the exact path and ask.
-        If a command is blocked or a path is refused, stop and ask — do not look for another way to reach it.
+        ## Environment
+        Scratch work goes in `mktemp -d "${scratchDir}/session.XXXXXX"`; keep everything
+        inside that directory. Stay inside the project; for any other path, name it and ask.
+        If a command is blocked or a path is refused, stop and ask.
       '')
     ];
   };

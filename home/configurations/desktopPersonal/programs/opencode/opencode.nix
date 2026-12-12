@@ -23,9 +23,18 @@ let
     '';
   };
 
+  signingKey = config.sops.secrets."git/opencode_signing".path;
+
   opencode = pkgs.opencode-jail.override {
     extraGitSettings = {
       inherit (config.programs.git.settings) credential pull submodule;
+
+      user = config.programs.git.settings.user // {
+        signingkey = "~/.ssh/opencode_signing_key";
+      };
+
+      gpg.format = "ssh";
+      commit.gpgsign = true;
     };
 
     extraPermissions =
@@ -34,6 +43,7 @@ let
         (try-fwd-env "OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS")
         (bind.try-ro "$HOME/Projects")
         (bind.try-rw "$HOME/.local/share/plannotator")
+        (try-ro-bind signingKey (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
         (add-pkg-deps [
           config.programs.gh.package
           pkgs.plannotator
@@ -46,6 +56,17 @@ let
             ## GitHub access
 
             `gh` is installed and authenticated as `pedorich-n` with a token that has read-only access to Github.
+          ''
+        ))
+
+        (bind-pkg "/opencode/instructions/git.md" (
+          pkgs.writers.writeText "jail-opencode-git-notes.md" ''
+            ## Git
+
+            Your commits are authored as ${config.programs.git.settings.user.name} <${config.programs.git.settings.user.email}>,
+            signed with the dedicated SSH key at `~/.ssh/opencode_signing_key`, and get an
+            `Assisted-By: OpenCode (<provider>/<model>)` trailer appended automatically. Don't
+            configure the git identity or signing yourself, and don't add that trailer manually.
           ''
         ))
 
@@ -79,6 +100,8 @@ let
 in
 {
   xdg.configFile = {
+    "opencode/plugins/assisted-by.ts".source = ./assisted-by-plugin.ts;
+
     "opencode/opencode-notifier.json".text = builtins.toJSON {
       notification = true;
       sound = false;
