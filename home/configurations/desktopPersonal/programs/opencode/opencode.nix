@@ -30,7 +30,7 @@ let
       inherit (config.programs.git.settings) credential pull submodule;
 
       user = config.programs.git.settings.user // {
-        signingkey = "${config.home.homeDirectory}/.ssh/opencode_signing_key";
+        signingkey = "~/.ssh/opencode_signing_key";
       };
 
       gpg.format = "ssh";
