@@ -26,6 +26,13 @@ let
   opencode = pkgs.opencode-jail.override {
     extraGitSettings = {
       inherit (config.programs.git.settings) credential pull submodule;
+
+      user = config.programs.git.settings.user // {
+        signingkey = "${config.home.homeDirectory}/.ssh/opencode_signing_key";
+      };
+
+      gpg.format = "ssh";
+      commit.gpgsign = true;
     };
 
     extraPermissions =
@@ -34,6 +41,7 @@ let
         (try-fwd-env "OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS")
         (bind.try-ro "$HOME/Projects")
         (bind.try-rw "$HOME/.local/share/plannotator")
+        (try-ro-bind config.sops.secrets."git/opencode_signing.pem".path (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
         (add-pkg-deps [
           config.programs.gh.package
           pkgs.plannotator
