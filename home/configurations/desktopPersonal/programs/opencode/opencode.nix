@@ -24,6 +24,7 @@ let
   };
 
   signingKey = config.sops.secrets."git/opencode_signing".path;
+  allowedSignersFile = "${config.xdg.configHome}/git/allowed_signers";
 
   opencode = pkgs.opencode-jail.override {
     extraGitSettings = {
@@ -34,6 +35,7 @@ let
       };
 
       gpg.format = "ssh";
+      gpg.ssh.allowedSignersFile = allowedSignersFile;
       commit.gpgsign = true;
     };
 
@@ -44,6 +46,7 @@ let
         (bind.try-ro "$HOME/Projects")
         (bind.try-rw "$HOME/.local/share/plannotator")
         (try-ro-bind signingKey (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
+        (try-ro-bind allowedSignersFile (noescape-quoted "$HOME/.config/git/allowed_signers"))
         (add-pkg-deps [
           config.programs.gh.package
           pkgs.plannotator
