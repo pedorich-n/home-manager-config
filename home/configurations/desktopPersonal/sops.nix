@@ -1,12 +1,8 @@
 {
   config,
-  pkgs,
   sopsLib,
   ...
 }:
-let
-  writeYAML = (pkgs.formats.yaml_1_2 { }).generate;
-in
 {
   sops = {
     age = {
@@ -18,15 +14,6 @@ in
       "git/opencode_signing" = {
         sopsFile = sopsLib.mkSopsFile "git/opencode_signing.key";
         format = "binary";
-      };
-    };
-
-    templates = {
-      "github/opencode-hosts.yml".file = writeYAML "github-opencode-hosts-template.yml" {
-        "github.com" = {
-          oauth_token = config.sops.placeholder."github/opencode";
-          user = "pedorich-n";
-        };
       };
     };
   };
