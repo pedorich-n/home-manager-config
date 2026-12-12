@@ -129,9 +129,13 @@ let
         (bind-pkg "/opencode/instructions/jail.md" (
           pkgs.writers.writeText "jail-opencode-notes.md" ''
             ## Sandbox
-            You are running inside a sandbox. The home directory is a tmpfs; your
-            dotfiles and ~/.gnupg are not mounted, and paths that are not
-            mounted simply do not exist. /nix/store is read-only.
+            You are running inside a sandbox. The home directory and /tmp are tmpfs; your
+            dotfiles are not mounted, and paths that are not mounted simply do not exist.
+
+            Everything under ~ is writable, but only the repo you were launched in,
+            ~/.config/opencode, ~/.local/share/opencode and ~/.cache/opencode survive the
+            jail; ~/Projects is mounted read-only. Scratch files under /tmp disappear when
+            the jail exits.
           ''
         ))
         (bind.try-rw "$HOME/.local/share/opencode")
