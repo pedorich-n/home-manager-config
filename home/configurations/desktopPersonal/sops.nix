@@ -15,8 +15,8 @@ in
 
     secrets = {
       "github/opencode" = { };
-      "git/opencode_signing.pem" = {
-        sopsFile = sopsLib.mkSopsFile "git/opencode_signing.pem";
+      "git/opencode_signing" = {
+        sopsFile = sopsLib.mkSopsFile "git/opencode_signing.key";
         format = "binary";
       };
     };
