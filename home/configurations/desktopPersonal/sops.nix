@@ -1,6 +1,7 @@
 {
   config,
   pkgs,
+  sopsLib,
   ...
 }:
 let
@@ -14,6 +15,10 @@ in
 
     secrets = {
       "github/opencode" = { };
+      "git/opencode_signing.pem" = {
+        sopsFile = sopsLib.mkSopsFile "git/opencode_signing.pem";
+        format = "binary";
+      };
     };
 
     templates = {
