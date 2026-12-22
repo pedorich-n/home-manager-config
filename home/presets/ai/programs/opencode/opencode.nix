@@ -153,9 +153,9 @@ in
       ];
 
       # DeepSeek V4.1 Flash degrades well below its advertised 1M context (~300-400K)
-      # declaring 500K aligns compaction and statusline thresholds with that effective limit.
+      # declaring 600K aligns compaction and statusline thresholds with that effective limit.
       providers = {
-        "opencode-go".models."deepseek-v4.1-flash".limit.context = 500000;
+        "opencode-go".models."deepseek-v4.1-flash".limit.context = 600000;
       };
     };
 
