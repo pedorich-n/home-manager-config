@@ -53,6 +53,7 @@
 
             calendar = {
               firstDayOfWeek = "monday";
+              plugins = [ ];
             };
 
             font = {
