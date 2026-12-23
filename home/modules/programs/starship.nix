@@ -6,6 +6,7 @@
         lib.concatStrings [
           "$shell"
           "$username"
+          "$hostname"
           "$directory"
           "$git_branch"
           "$git_commit"
@@ -86,7 +87,15 @@
         symbol = lib.mkDefault " ";
       };
 
+      hostname = {
+        ssh_only = lib.mkDefault true;
+        ssh_symbol = lib.mkDefault "@";
+        format = lib.mkDefault "[$ssh_symbol$hostname]($style) ";
+        disabled = lib.mkDefault false;
+      };
+
       username = {
+        format = lib.mkDefault "[$user]($style)";
         show_always = lib.mkDefault false;
         disabled = lib.mkDefault false;
       };
