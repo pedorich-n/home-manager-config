@@ -1,4 +1,8 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  ...
+}:
 {
   home.sessionVariables = lib.mkIf config.programs.delta.enable {
     DELTA_PAGER = lib.mkDefault "less -R";
@@ -9,8 +13,8 @@
     enable = lib.mkDefault true;
     enableGitIntegration = lib.mkDefault true;
 
-    options = lib.mkDefault {
-      features = "zenburst";
+    options = {
+      features = lib.mkDefault "zenburst";
     };
   };
 }
