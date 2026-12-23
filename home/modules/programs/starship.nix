@@ -13,7 +13,6 @@
           "$git_state"
           "$git_status"
           "$aws"
-          "$python"
           "$nix_shell"
           "$character"
         ]
@@ -79,12 +78,6 @@
 
       status = {
         disabled = lib.mkDefault false;
-      };
-
-      python = {
-        format = lib.mkDefault "via [$symbol$pyenv_prefix($version )]($style)";
-        disabled = lib.mkDefault false;
-        symbol = lib.mkDefault " ";
       };
 
       hostname = {
