@@ -72,7 +72,7 @@
       shell = {
         disabled = lib.mkDefault false;
         format = lib.mkDefault "[$indicator]($style)";
-        bash_indicator = lib.mkDefault "bsh ";
+        bash_indicator = lib.mkDefault "󱆃 ";
         zsh_indicator = lib.mkDefault "";
       };
 
