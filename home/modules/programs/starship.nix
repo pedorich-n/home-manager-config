@@ -1,90 +1,90 @@
 { lib, ... }:
 {
   programs.starship = {
-    settings = lib.mkDefault {
-      format = lib.concatStrings [
-        "$shell"
-        "$username"
-        "$directory"
-        "$git_branch"
-        "$git_commit"
-        "$git_state"
-        "$git_status"
-        "$aws"
-        "$python"
-        "$nix_shell"
-        "$character"
-      ];
+    settings = {
+      format = lib.mkDefault (
+        lib.concatStrings [
+          "$shell"
+          "$username"
+          "$hostname"
+          "$directory"
+          "$git_branch"
+          "$git_commit"
+          "$git_state"
+          "$git_status"
+          "$nix_shell"
+          "$character"
+        ]
+      );
 
-      right_format = lib.concatStrings [
-        "$time"
-        "$cmd_duration"
-        "$status"
-      ];
+      right_format = lib.mkDefault (
+        lib.concatStrings [
+          "$time"
+          "$cmd_duration"
+          "$status"
+        ]
+      );
 
-      add_newline = false;
-
-      aws = {
-        disabled = false;
-        format = "on [$symbol($profile )(\\[$duration\\] )]($style)";
-        symbol = " ";
-      };
+      add_newline = lib.mkDefault false;
 
       directory = {
-        disabled = false;
-        truncation_length = 3;
-        truncation_symbol = "…/";
-        truncate_to_repo = false;
+        disabled = lib.mkDefault false;
+        truncation_length = lib.mkDefault 3;
+        truncation_symbol = lib.mkDefault "…/";
+        truncate_to_repo = lib.mkDefault false;
       };
 
       git_branch = {
-        disabled = false;
-        truncation_length = 15;
+        disabled = lib.mkDefault false;
+        truncation_length = lib.mkDefault 15;
       };
 
       git_commit = {
-        disabled = false;
-        only_detached = true;
-        tag_disabled = true;
+        disabled = lib.mkDefault false;
+        only_detached = lib.mkDefault true;
+        tag_disabled = lib.mkDefault true;
       };
 
       git_status = {
-        disabled = false;
-        stashed = "";
+        disabled = lib.mkDefault false;
+        stashed = lib.mkDefault "";
       };
 
       nix_shell = {
-        format = "via [$symbol]($style) ";
-        disabled = false;
-        heuristic = true;
-        style = "cyan";
-        symbol = " ";
+        format = lib.mkDefault "via [$symbol]($style) ";
+        disabled = lib.mkDefault false;
+        heuristic = lib.mkDefault true;
+        style = lib.mkDefault "cyan";
+        symbol = lib.mkDefault " ";
       };
 
       time = {
-        disabled = false;
+        disabled = lib.mkDefault false;
       };
 
       shell = {
-        disabled = false;
-        format = "[$indicator]($style)";
-        bash_indicator = "bsh ";
-        zsh_indicator = "";
+        disabled = lib.mkDefault false;
+        format = lib.mkDefault "[$indicator]($style)";
+        bash_indicator = lib.mkDefault "󱆃 ";
+        zsh_indicator = lib.mkDefault "";
       };
 
       status = {
-        disabled = false;
+        disabled = lib.mkDefault false;
+        map_symbol = lib.mkDefault true;
       };
 
-      python = {
-        format = "via [$symbol$pyenv_prefix($version )]($style)";
-        disabled = false;
-        symbol = " ";
+      hostname = {
+        ssh_only = lib.mkDefault true;
+        ssh_symbol = lib.mkDefault "@";
+        format = lib.mkDefault "[$ssh_symbol$hostname]($style) ";
+        disabled = lib.mkDefault false;
       };
 
       username = {
-        show_always = false;
-        disabled = false;
+        format = lib.mkDefault "[$user]($style)";
+        show_always = lib.mkDefault false;
+        disabled = lib.mkDefault false;
       };
     };
   };

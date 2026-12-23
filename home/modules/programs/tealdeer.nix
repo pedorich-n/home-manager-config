@@ -1,15 +1,18 @@
-{ lib, ... }:
+{
+  lib,
+  ...
+}:
 {
   programs.tealdeer = {
-    settings = lib.mkDefault {
+    settings = {
       updates = {
-        auto_update = true;
-        auto_update_interval_hours = 168; # 1 week
+        auto_update = lib.mkDefault true;
+        auto_update_interval_hours = lib.mkDefault 168; # 1 week
       };
 
       display = {
-        use_pager = false;
-        compact = true;
+        use_pager = lib.mkDefault false;
+        compact = lib.mkDefault true;
       };
     };
   };
