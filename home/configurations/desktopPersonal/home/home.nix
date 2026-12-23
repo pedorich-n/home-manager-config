@@ -17,6 +17,7 @@
       opentofu
       tofu-ls
       plannotator
+      crit
     ];
   };
 }
