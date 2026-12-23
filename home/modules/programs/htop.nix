@@ -9,7 +9,7 @@
     package = pkgs.htop;
 
     # Defined in https://github.com/nix-community/home-manager/blob/c2cd2a52e02f1dfa1c88f95abeb89298d46023be/modules/programs/htop.nix#L167-L169
-    settings = lib.mkDefault (
+    settings = lib.mapAttrs (_: lib.mkDefault) (
       with config.lib.htop;
       {
         fields = with fields; [
