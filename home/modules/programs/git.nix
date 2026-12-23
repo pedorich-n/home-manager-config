@@ -9,9 +9,9 @@
     package = lib.mkDefault pkgs.git;
 
     settings = {
-      pull.rebase = true;
-      push.default = "simple";
-      submodule.recurse = true;
+      pull.rebase = lib.mkDefault true;
+      push.default = lib.mkDefault "simple";
+      submodule.recurse = lib.mkDefault true;
     };
 
     ignores = config.custom.globalIgnores or [ ];
