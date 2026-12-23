@@ -78,6 +78,7 @@
 
       status = {
         disabled = lib.mkDefault false;
+        map_symbol = lib.mkDefault true;
       };
 
       hostname = {
