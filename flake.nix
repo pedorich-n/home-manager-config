@@ -81,6 +81,11 @@
       flake = false;
     };
 
+    crit = {
+      url = "github:tomasz-tomczyk/crit";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     # Custom
     home-manager-config-secrets = {
       url = "git+ssh://git@github.com/pedorich-n/home-manager-config-secrets?ref=refs/heads/main";
