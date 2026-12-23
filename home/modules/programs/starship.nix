@@ -5,6 +5,7 @@
       format = lib.mkDefault (
         lib.concatStrings [
           "$shell"
+          "$shlvl"
           "$username"
           "$hostname"
           "$directory"
@@ -67,6 +68,12 @@
         format = lib.mkDefault "[$indicator]($style)";
         bash_indicator = lib.mkDefault "󱆃 ";
         zsh_indicator = lib.mkDefault "";
+      };
+
+      shlvl = {
+        disabled = lib.mkDefault false;
+        threshold = lib.mkDefault 2;
+        symbol = lib.mkDefault "󰌨 ";
       };
 
       status = {

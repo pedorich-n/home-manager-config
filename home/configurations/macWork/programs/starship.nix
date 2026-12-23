@@ -6,6 +6,7 @@
   programs.starship.settings = {
     format = lib.concatStrings [
       "$shell"
+      "$shlvl"
       "$username"
       "$hostname"
       "$directory"
