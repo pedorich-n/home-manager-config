@@ -8,9 +8,9 @@
     enableZshIntegration = lib.mkDefault false;
 
     settings = {
-      session_serialization = false;
-      stacked_pane_list = false;
-      show_startup_tips = false;
+      session_serialization = lib.mkDefault false;
+      stacked_pane_list = lib.mkDefault false;
+      show_startup_tips = lib.mkDefault false;
     };
   };
 }
