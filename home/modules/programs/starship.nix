@@ -12,7 +12,6 @@
           "$git_commit"
           "$git_state"
           "$git_status"
-          "$aws"
           "$nix_shell"
           "$character"
         ]
@@ -27,12 +26,6 @@
       );
 
       add_newline = lib.mkDefault false;
-
-      aws = {
-        disabled = lib.mkDefault false;
-        format = lib.mkDefault "on [$symbol($profile )(\\[$duration\\] )]($style)";
-        symbol = lib.mkDefault " ";
-      };
 
       directory = {
         disabled = lib.mkDefault false;
