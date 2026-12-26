@@ -148,6 +148,10 @@ in
   programs.opencode = {
     package = opencode;
 
+    commands = {
+      crit = ./commands/crit.md;
+    };
+
     settings = {
       plugins = [
         "@plannotator/opencode@latest"
