@@ -1,9 +1,19 @@
 ---
-name: nix
-description: Use before any nix work - creating or editing .nix or flake.nix files, running nix build/eval/check/develop/run, or debugging flake or module errors.
+keywords:
+  - nix
+  - nixpkgs
+  - nixos
+  - flake
+  - flake.lock
+  - home-manager
+  - derivation
+  - derivations
+globs:
+  - "**/*.nix"
+  - "**/flake.lock"
 ---
 
-# Skill: Nix
+# Nix
 
 ## New files: stage them in git first
 
