@@ -44,12 +44,10 @@ let
         (try-fwd-env "OPENCODE_ENABLE_EXA")
         (try-fwd-env "OPENCODE_EXPERIMENTAL_BACKGROUND_SUBAGENTS")
         (bind.try-ro "$HOME/Projects")
-        (bind.try-rw "$HOME/.local/share/plannotator")
         (try-ro-bind signingKey (noescape-quoted "$HOME/.ssh/opencode_signing_key"))
         (try-ro-bind allowedSignersFile (noescape-quoted "$HOME/.config/git/allowed_signers"))
         (add-pkg-deps [
           config.programs.gh.package
-          pkgs.plannotator
         ])
 
         (try-ro-bind config.sops.templates."github/opencode-hosts.yml".path (noescape-quoted "$HOME/.config/gh/hosts.yml"))
@@ -153,9 +151,6 @@ in
     };
 
     settings = {
-      plugins = [
-        "@plannotator/opencode@latest"
-      ];
       instructions = [
         "/opencode/instructions/*.md"
       ];
