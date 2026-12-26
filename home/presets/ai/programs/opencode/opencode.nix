@@ -28,6 +28,8 @@ in
 {
 
   xdg.configFile = {
+    "opencode/rules/nix.md".source = ./rules/nix.md;
+
     "opencode/opencode-status-line.json".text = builtins.toJSON {
       surface = "prompt.footer.status";
       cap = {
@@ -65,9 +67,6 @@ in
     enable = lib.mkDefault true;
     mutableSettings = lib.mkDefault true;
     enableMcpIntegration = lib.mkDefault true;
-    skills = {
-      nix = ./skills/nix.md;
-    };
 
     settings = {
       permissions = lib.mkMerge [
@@ -150,6 +149,7 @@ in
             attachFiles = false;
           };
         }
+        "opencode-rules@2.0.0"
       ];
 
       # DeepSeek V4.1 Flash degrades well below its advertised 1M context (~300-400K)
