@@ -80,6 +80,10 @@ let
         (set-env-quoted "XDG_CACHE_HOME" "$HOME/.cache")
         (set-env-quoted "XDG_STATE_HOME" "$HOME/.local/state")
 
+        (set-env-quoted "UV_CACHE_DIR" "$HOME/.cache/opencode/uv")
+        (set-env-quoted "UV_PYTHON_INSTALL_DIR" "$HOME/.local/share/opencode/uv/python")
+        (set-env-quoted "UV_TOOL_DIR" "$HOME/.local/share/opencode/uv/tools")
+
         (try-fwd-env "OPENCODE_CONFIG")
         (try-fwd-env "OPENCODE_TUI_CONFIG")
         (try-fwd-env "OPENCODE_CLI_CONFIG_CONTENT")
