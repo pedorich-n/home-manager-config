@@ -17,6 +17,7 @@
             inputs.nix-vscode-extensions.overlays.default
             inputs.rust-overlay.overlays.default
             inputs.nur.repos.pedorich-n.overlays.default
+            inputs.llm-agents.overlays.shared-nixpkgs
           ];
           config = {
             allowUnfree = true;

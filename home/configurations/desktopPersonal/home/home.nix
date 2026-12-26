@@ -17,6 +17,7 @@
       opentofu
       tofu-ls
       plannotator
+      llm-agents.crit
     ];
   };
 }

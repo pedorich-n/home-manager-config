@@ -1,6 +1,11 @@
 {
   description = "Multiple machines config managed by NIX Home-Manager and Flake";
 
+  nixConfig = {
+    extra-substituters = [ "https://cache.numtide.com" ];
+    extra-trusted-public-keys = [ "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g=" ];
+  };
+
   inputs = {
     self.submodules = true;
 
@@ -79,6 +84,15 @@
     zsh-tab-title = {
       url = "github:trystan2k/zsh-tab-title";
       flake = false;
+    };
+
+    llm-agents = {
+      url = "github:numtide/llm-agents.nix";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        flake-parts.follows = "flake-parts";
+        systems.follows = "systems";
+      };
     };
 
     # Custom
