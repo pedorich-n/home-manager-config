@@ -27,6 +27,8 @@ in
           KlassyIconThemeInherits = "Papirus";
         };
         ButtonColors = {
+          ButtonBackgroundColorsActive = "AccentTrafficLights";
+          ButtonBackgroundColorsInactive = "AccentTrafficLights";
           CloseButtonIconColorActive = "AsSelected";
           CloseButtonIconColorInactive = "AsSelected";
         };
@@ -37,7 +39,7 @@ in
         };
 
         Windeco = {
-          ButtonIconStyle = "StyleFluent";
+          ButtonIconStyle = "CairnCentered";
           ButtonShape = "ShapeFullHeightRoundedRectangle";
           IconSize = "IconMedium";
           MatchTitleBarToApplicationColor = true;

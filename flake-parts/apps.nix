@@ -1,12 +1,12 @@
 {
   flake,
+  lib,
   ...
 }:
 {
   perSystem =
     {
       pkgs,
-      lib,
       ...
     }:
     let
@@ -25,9 +25,18 @@
       bootstrapApps = lib.mapAttrs' (name: _: mkBootstrap name) flake.homeConfigurations;
     in
     {
-      apps = {
-        install-nix-selinux.program = tools.nix-selinux.install;
-      }
-      // bootstrapApps;
+      apps = lib.mkMerge [
+        {
+          cache-forecast = {
+            program = tools.cache-forecast;
+            meta.description = "Check cache availability for a Home Manager configuration";
+          };
+          install-nix-selinux = {
+            program = tools.nix-selinux.install;
+            meta.description = "Install the Nix SELinux policy and relabel the store";
+          };
+        }
+        bootstrapApps
+      ];
     };
 }
