@@ -7,7 +7,6 @@
 {
   home = lib.mkIf config.programs.plasma.enable {
     packages = [
-      pkgs.nerd-fonts.fira-code # IDE & terminal font
       pkgs.rubik # UI font
     ];
   };

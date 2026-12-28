@@ -28,6 +28,7 @@ let
 in
 {
   programs.vscode = {
+    enable = lib.mkDefault true;
     package = lib.mkDefault pkgs.vscode;
 
     profiles.default = {
