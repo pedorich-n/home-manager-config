@@ -1,4 +1,5 @@
 {
+  lib,
   writeShellApplication,
   nix,
   nix-forecast,
@@ -12,6 +13,12 @@ writeShellApplication {
     nix-forecast
     jq
   ];
+
+  meta = {
+    description = "Check binary cache coverage for a Home Manager configuration";
+    license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.unix;
+  };
 
   text = ''
     if [[ $# -lt 1 ]]; then

@@ -1,4 +1,5 @@
 {
+  lib,
   writeShellApplication,
   ripgrep,
   gum,
@@ -11,6 +12,11 @@ writeShellApplication {
     ripgrep
     nvd
   ];
+
+  meta = {
+    description = "Home Manager generations diff helper";
+    license = lib.licenses.gpl3Plus;
+  };
 
   text = ''
     declare -r globalProfilesDir="''${NIX_STATE_DIR:-/nix/var/nix}/profiles/per-user/$USER"

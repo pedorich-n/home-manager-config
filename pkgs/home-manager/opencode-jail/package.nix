@@ -283,6 +283,12 @@ in
     ln -s ${opencode}/share/zsh $out/share/zsh
   '';
 
+  meta = (old.meta or { }) // {
+    description = "OpenCode running inside a jail.nix sandbox";
+    license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.linux;
+  };
+
   passthru = (old.passthru or { }) // {
     unjailed = opencode;
   };

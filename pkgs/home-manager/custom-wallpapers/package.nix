@@ -1,4 +1,5 @@
 {
+  lib,
   stdenvNoCC,
 }:
 stdenvNoCC.mkDerivation {
@@ -14,4 +15,10 @@ stdenvNoCC.mkDerivation {
 
     cp -r $src/* $out/share/wallpapers/
   '';
+
+  meta = {
+    description = "Custom KDE Plasma wallpapers";
+    license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.all;
+  };
 }

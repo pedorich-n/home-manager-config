@@ -12,6 +12,12 @@ writeShellApplication {
     home-manager
   ];
 
+  meta = {
+    description = "Clone and switch to a Home Manager configuration";
+    license = lib.licenses.gpl3Plus;
+    platforms = lib.platforms.unix;
+  };
+
   text = ''
     REPO_URL="git@github.com:pedorich-n/home-manager-config.git"
     FLAKE_PATH="$HOME/home-manager-config"

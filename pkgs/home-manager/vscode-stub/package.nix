@@ -1,11 +1,17 @@
 {
+  lib,
   runCommand,
   vscode,
 }:
 runCommand "vscode-stub"
   {
     inherit (vscode) pname version;
-    meta.mainProgram = "code";
+    meta = {
+      description = "Stub Visual Studio Code package for macOS";
+      license = lib.licenses.gpl3Plus;
+      platforms = lib.platforms.darwin;
+      mainProgram = "code";
+    };
   }
   ''
     mkdir -p $out/bin
