@@ -1,7 +1,22 @@
-# Bootstrapping new installation
+# Bootstrapping
 
-## Using existing HM configuration
+## Prerequisites
 
-1. Install nix, see https://nixos.org/download/
-2. Run `nix run --extra-experimental-features "nix-command flakes" "git+ssh://git@github.com/pedorich-n/home-manager-config#bootstrap-<hm_configuration_name>"`
-   1. This will clone the repository to `~/home-manager-config` and run the `home-manager switch` for a given `hm_configuration_name`
+- Nix with flakes enabled, see https://nixos.org/download/
+- Git with SSH access to GitHub (this repository and the private
+  `home-manager-config-secrets` flake input)
+
+## Using an existing Home Manager configuration
+
+1. Install Nix, see https://nixos.org/download/
+2. Run the bootstrap app for the target configuration:
+
+   ```sh
+   nix run --extra-experimental-features "nix-command flakes" \
+     "git+ssh://git@github.com/pedorich-n/home-manager-config#bootstrap-<configuration>"
+   ```
+
+   Configuration names correspond to directories under `home/configurations/`.
+   The app clones the repository (including submodules) to
+   `~/home-manager-config` and runs `home-manager switch` for the given
+   configuration.

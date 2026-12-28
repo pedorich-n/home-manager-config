@@ -2,8 +2,11 @@ result*
 .pre-commit-config.yaml
 **/__pycache__
 
+# Editor / tooling
+.DS_Store
+.vscode/
+
 # AI
 **/*codemap.md
-**/AGENTS.md
 .slim/**
 .ignore
