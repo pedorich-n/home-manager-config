@@ -25,7 +25,7 @@
         ];
         log-lines = lib.mkDefault 50;
       }
-      (lib.mkIf (lib.versionAtLeast (lib.getVersion config.nix.package) "2.26") {
+      (lib.mkIf (config.nix.package != null && lib.versionAtLeast (lib.getVersion config.nix.package) "2.26") {
         # See https://nix.dev/manual/nix/2.26/command-ref/conf-file.html#conf-allow-dirty-locks
         allow-dirty-locks = lib.mkDefault true;
       })

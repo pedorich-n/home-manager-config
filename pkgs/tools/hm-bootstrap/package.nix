@@ -6,7 +6,7 @@
   configName ? "",
 }:
 writeShellApplication {
-  name = "hm-bootrstrap${lib.optionalString (configName != "") "-${configName}"}";
+  name = "hm-bootstrap${lib.optionalString (configName != "") "-${configName}"}";
   runtimeInputs = [
     gitMinimal
     home-manager
@@ -31,11 +31,12 @@ writeShellApplication {
     else
         echo "Target folder does not exist. Cloning the repository..."
 
-        if [ "$(git clone "$REPO_URL" "$FLAKE_PATH")" ]; then
+        if git clone --recursive "$REPO_URL" "$FLAKE_PATH"; then
             echo "Repository cloned successfully into $FLAKE_PATH."
             switch
         else
-            echo "Failed to clone the repository."
+            echo "Failed to clone the repository." >&2
+            exit 1
         fi
     fi
   '';
