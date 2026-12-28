@@ -13,7 +13,7 @@
     };
 
     programs = {
-      # HomeManager Diff tool, built using NVM (Nix Version Diff)
+      # Home Manager Diff tool, built using nvd (Nix Version Diff)
       hmd = {
         enable = lib.mkDefault true;
         runOnSwitch = lib.mkDefault false;

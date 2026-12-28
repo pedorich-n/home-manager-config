@@ -9,14 +9,14 @@ let
 
   root = if (lib.hasSuffix "/" cfg.root) then cfg.root else "${cfg.root}/";
   toRelativePath = path: lib.strings.removePrefix root (lib.strings.unsafeDiscardStringContext path);
-  allDotiles = lib.filesystem.listFilesRecursive cfg.root;
+  allDotfiles = lib.filesystem.listFilesRecursive cfg.root;
   mappedDotfiles = builtins.listToAttrs (
     map (file: {
       name = toRelativePath file;
       value = {
         source = file;
       };
-    }) allDotiles
+    }) allDotfiles
   );
 in
 {

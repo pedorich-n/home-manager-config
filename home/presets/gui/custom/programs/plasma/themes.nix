@@ -5,8 +5,8 @@
   ...
 }:
 let
-  catpuccinVariant = "latte";
-  catpuccinAccent = "green";
+  catppuccinVariant = "latte";
+  catppuccinAccent = "green";
 in
 {
 
@@ -19,16 +19,16 @@ in
       pkgs.papirus-icon-theme
       (pkgs.qogir-icon-theme.override { themeVariants = [ "default" ]; })
       (pkgs.catppuccin-kvantum.override {
-        variant = catpuccinVariant;
-        accent = catpuccinAccent;
+        variant = catppuccinVariant;
+        accent = catppuccinAccent;
       })
       (pkgs.catppuccin-kde.override {
-        flavour = [ catpuccinVariant ];
-        accents = [ catpuccinAccent ];
+        flavour = [ catppuccinVariant ];
+        accents = [ catppuccinAccent ];
       })
       (pkgs.catppuccin-gtk.override {
-        variant = catpuccinVariant;
-        accents = [ catpuccinAccent ];
+        variant = catppuccinVariant;
+        accents = [ catppuccinAccent ];
       })
       (pkgs.catppuccin-fcitx5.override {
         withRoundedCorners = true;

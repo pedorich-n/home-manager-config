@@ -3,7 +3,7 @@
   ...
 }:
 let
-  #LINK - packages/wallpapers/default.nix
+  #LINK - pkgs/home-manager/custom-wallpapers/package.nix
   wallpaperPath = "${config.home.profileDirectory}/share/wallpapers/green-leaves.jpg";
 in
 {

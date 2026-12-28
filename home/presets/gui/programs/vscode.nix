@@ -7,18 +7,24 @@
 let
   watcherExclude =
     let
-      toGlobal = input: lib.strings.removeSuffix "/" (if (lib.strings.hasPrefix "**/" input) then input else "**/${input}");
+      toGlobal =
+        input:
+        let
+          withoutSlash = lib.strings.removeSuffix "/" input;
+          path = if (lib.strings.hasPrefix "**/" withoutSlash) then withoutSlash else "**/${withoutSlash}";
+        in
+        if lib.strings.hasSuffix "/" input then "${path}/**" else path;
     in
     lib.foldl' (acc: entry: acc // { ${toGlobal entry} = true; }) { } config.custom.globalIgnores;
 
   keymapDisableOpenTabAtIndex =
     let
-      getKeyBingingFor = index: {
+      getKeyBindingFor = index: {
         key = "alt+${index}";
         command = "-workbench.action.openEditorAtIndex${index}";
       };
     in
-    builtins.map (index: getKeyBingingFor (builtins.toString index)) (lib.lists.range 1 9);
+    builtins.map (index: getKeyBindingFor (builtins.toString index)) (lib.lists.range 1 9);
 in
 {
   programs.vscode = {
@@ -28,7 +34,7 @@ in
 
       extensions =
         (with pkgs.vscode-extensions; [
-          # Using those from nixpkgs, because they require extra setup which is not provivided in vscode-marketplace
+          # Using those from nixpkgs, because they require extra setup which is not provided in vscode-marketplace
           jebbs.plantuml
         ])
         ++ (with pkgs.vscode-marketplace-release; [
