@@ -8,7 +8,7 @@ let
 in
 {
   options.custom.aliases = {
-    enable = lib.mkEnableOption "Enable custom aliases";
+    enable = lib.mkEnableOption "custom aliases";
 
     hm = {
       enable = lib.mkEnableOption "HomeManager alias";

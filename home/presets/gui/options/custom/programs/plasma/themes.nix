@@ -7,8 +7,6 @@
 let
   cfg = config.custom.programs.plasma.themes;
 
-  filterBySubdir = subdir: lib.filter (pkg: builtins.pathExists "${pkg}/${subdir}") cfg.packages;
-
   mkSource =
     {
       name,
@@ -20,13 +18,11 @@ let
       stripPrefix = "/${prefix}";
       inherit paths;
     };
-
-  kvantumPackages = filterBySubdir "share/Kvantum";
 in
 {
   options = {
     custom.programs.plasma.themes = {
-      enable = lib.mkEnableOption "Whether to enable custom KDE themes features.";
+      enable = lib.mkEnableOption "custom KDE themes";
 
       packages = lib.mkOption {
         type = lib.types.listOf lib.types.package;
@@ -45,13 +41,13 @@ in
       packages = lib.mkIf (cfg.packages != [ ]) cfg.packages;
 
       file = lib.mkMerge [
-        (lib.mkIf (kvantumPackages != [ ]) {
+        (lib.mkIf (cfg.packages != [ ]) {
           ".config/Kvantum" = {
             recursive = true;
             source = mkSource {
               name = "kvantum";
               prefix = "share/Kvantum";
-              paths = kvantumPackages;
+              paths = cfg.packages;
             };
           };
         })

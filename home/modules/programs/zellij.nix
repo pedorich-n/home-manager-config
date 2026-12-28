@@ -3,6 +3,8 @@
   ...
 }:
 {
+  home.shellAliases.zellij_pwd = "zellij --session $(pwd | xargs basename)";
+
   programs.zellij = {
     enableBashIntegration = lib.mkDefault false;
     enableZshIntegration = lib.mkDefault false;

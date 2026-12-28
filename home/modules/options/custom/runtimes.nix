@@ -23,11 +23,13 @@ in
       java = mkOption {
         type = with types; listOf package;
         default = [ ];
+        description = "Java packages to expose as JAVA_HOME/<major> and java aliases.";
       };
 
       scala = mkOption {
         type = with types; listOf package;
         default = [ ];
+        description = "Scala packages to expose as scala aliases.";
       };
     };
   };

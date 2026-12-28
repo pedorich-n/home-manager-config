@@ -1,5 +1,4 @@
 {
-  moduleLocation,
   flake-parts-lib,
   lib,
   ...
@@ -10,13 +9,6 @@
       homePresetModules = lib.mkOption {
         type = lib.types.lazyAttrsOf lib.types.deferredModule;
         default = { };
-        apply = lib.mapAttrs (
-          k: v: {
-            _class = "homeManager";
-            _file = "${toString moduleLocation}#homePresetModules.${k}"; # Helps with debugging
-            imports = [ v ];
-          }
-        );
         description = ''
           Home Manager Preset Modules.
 

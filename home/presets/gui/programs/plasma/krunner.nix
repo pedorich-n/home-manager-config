@@ -1,7 +1,11 @@
 {
+  lib,
+  ...
+}:
+{
   programs.plasma.krunner = {
-    position = "center";
-    historyBehavior = "enableSuggestions";
-    shortcuts.launch = "Meta";
+    position = lib.mkDefault "center";
+    historyBehavior = lib.mkDefault "enableSuggestions";
+    shortcuts.launch = lib.mkDefault "Meta";
   };
 }

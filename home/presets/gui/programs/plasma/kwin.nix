@@ -1,9 +1,13 @@
 {
+  lib,
+  ...
+}:
+{
   programs.plasma.kwin = {
     titlebarButtons = {
-      left = [ ];
+      left = lib.mkDefault [ ];
 
-      right = [
+      right = lib.mkDefault [
         "minimize"
         "maximize"
         "close"
@@ -11,7 +15,7 @@
     };
 
     virtualDesktops = {
-      number = 2;
+      number = lib.mkDefault 2;
     };
   };
 }

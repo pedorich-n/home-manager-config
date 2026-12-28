@@ -28,7 +28,6 @@
         enable = true;
         extraPackages =
           pythonPkgs: with pythonPkgs; [
-            requests
             pandas
           ];
 

@@ -1,8 +1,4 @@
 {
-  pkgs,
-  ...
-}:
-{
   custom = {
     selinux.enable = true;
     dotfiles.enable = true;
@@ -14,11 +10,6 @@
       plasma.themes.enable = true;
     };
 
-    runtimes = {
-      enable = true;
-      java = [
-        pkgs.jdk21
-      ];
-    };
+    runtimes.enable = true;
   };
 }

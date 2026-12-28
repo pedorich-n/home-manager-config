@@ -1,7 +1,7 @@
 {
   callPackage,
+  lib,
   writeShellApplication,
-  gnugrep,
 }:
 let
   nix-selinux = callPackage ./build.nix { };
@@ -9,10 +9,10 @@ in
 writeShellApplication {
   name = "install-nix-selinux";
 
-  runtimeInputs = [
-    nix-selinux
-    gnugrep
-  ];
+  meta = {
+    description = "Install the Nix SELinux policy and relabel the store";
+    platforms = lib.platforms.linux;
+  };
 
   text = ''
     echo "Installing nix-selinux..."

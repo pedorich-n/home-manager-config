@@ -1,6 +1,6 @@
 {
 
-  flake.builders.homeConfigurations = {
+  builders.homeConfigurations = {
     desktopPersonal = {
       system = "x86_64-linux";
       withSharedModules = true;

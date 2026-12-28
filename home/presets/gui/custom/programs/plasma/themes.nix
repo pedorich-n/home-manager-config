@@ -5,30 +5,30 @@
   ...
 }:
 let
-  catpuccinVariant = "latte";
-  catpuccinAccent = "green";
+  catppuccinVariant = "latte";
+  catppuccinAccent = "green";
 in
 {
 
   custom.programs.plasma.themes = lib.mkIf config.programs.plasma.enable {
     packages = [
-      pkgs.kde-themes.otto
-      pkgs.kde-themes.otto-light
+      pkgs.otto-theme
+      pkgs.otto-light-theme
       pkgs.whitesur-cursors
       pkgs.custom-wallpapers
       pkgs.papirus-icon-theme
       (pkgs.qogir-icon-theme.override { themeVariants = [ "default" ]; })
       (pkgs.catppuccin-kvantum.override {
-        variant = catpuccinVariant;
-        accent = catpuccinAccent;
+        variant = catppuccinVariant;
+        accent = catppuccinAccent;
       })
       (pkgs.catppuccin-kde.override {
-        flavour = [ catpuccinVariant ];
-        accents = [ catpuccinAccent ];
+        flavour = [ catppuccinVariant ];
+        accents = [ catppuccinAccent ];
       })
       (pkgs.catppuccin-gtk.override {
-        variant = catpuccinVariant;
-        accents = [ catpuccinAccent ];
+        variant = catppuccinVariant;
+        accents = [ catppuccinAccent ];
       })
       (pkgs.catppuccin-fcitx5.override {
         withRoundedCorners = true;

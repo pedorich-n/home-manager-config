@@ -1,4 +1,5 @@
 {
+  lib,
   stdenv,
   libselinux,
   semodule-utils,
@@ -32,4 +33,9 @@ stdenv.mkDerivation {
 
     runHook postInstall
   '';
+
+  meta = {
+    description = "SELinux policy module for the Nix store";
+    platforms = lib.platforms.linux;
+  };
 }

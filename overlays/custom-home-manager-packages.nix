@@ -1,8 +1,8 @@
 {
   inputs,
 }:
-_: prev:
+final: prev:
 prev.lib.filesystem.packagesFromDirectoryRecursive {
-  callPackage = prev.lib.callPackageWith (prev // { inherit inputs; });
+  callPackage = prev.lib.callPackageWith (final // { inherit inputs; });
   directory = ../pkgs/home-manager;
 }

@@ -38,7 +38,7 @@ in
         type = lib.types.package;
         readOnly = true;
         internal = true;
-        default = cfg.package.withPackages (ps: (cfg.extraPackages ps));
+        default = cfg.package.withPackages (ps: lib.unique (cfg.extraPackages ps));
       };
     };
   };
