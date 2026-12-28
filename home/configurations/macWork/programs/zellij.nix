@@ -1,7 +1,5 @@
 {
   programs.zellij = {
-    enable = true;
-
     layouts = {
       sbt = ''
         layout {

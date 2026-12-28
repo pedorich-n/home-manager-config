@@ -35,10 +35,6 @@ in
       tofu-ls
     ];
 
-    shellAliases = {
-      "zellij_pwd" = "zellij --session $(pwd | xargs basename)";
-    };
-
     activation = {
       # Rebuild the CA bundle on every switch so proxy CA rotations get picked up
       buildCaBundle = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
