@@ -103,44 +103,7 @@ in
   xdg.configFile = {
     "opencode/plugins/assisted-by.ts".source = ./assisted-by-plugin.ts;
 
-    "opencode/opencode-notifier.json".text = builtins.toJSON {
-      notification = true;
-      sound = false;
-      bell = false;
-      focusOnClick = false;
-      suppressWhenFocused = true;
-      minDuration = 10;
-      timeout = 5;
-      showProjectName = false;
-      showSessionTitle = false;
-
-      onClickCommand = {
-        enabled = false;
-      };
-
-      events = {
-        permission = {
-          sound = false;
-          notification = true;
-          bell = false;
-        };
-        complete = {
-          sound = false;
-          notification = true;
-          bell = false;
-        };
-        error = {
-          sound = false;
-          notification = true;
-          bell = false;
-        };
-        question = {
-          sound = false;
-          notification = true;
-          bell = false;
-        };
-      };
-    };
+    "opencode/opencode-notifier.json".text = builtins.toJSON (opencodeLib.mkNotifierConfig { });
   };
 
   programs.opencode = {
