@@ -33,7 +33,7 @@ in
           Extra Scala packages to install
 
           ::: {.note}
-          If `custom.programs.java.enable` is set, these packages will be installed with the specified Java runtime.
+          If `programs.java.enable` is set, these packages will be installed with the specified Java runtime.
           :::
         '';
       };
