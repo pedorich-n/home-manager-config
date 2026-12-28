@@ -28,12 +28,15 @@
       };
     };
 
-    # Packages / Overlays
-    tomorrow-theme-source = {
-      url = "github:chriskempson/tomorrow-theme";
-      flake = false;
+    nur = {
+      url = "github:nix-community/NUR";
+      inputs = {
+        flake-parts.follows = "flake-parts";
+        nixpkgs.follows = "nixpkgs";
+      };
     };
 
+    # Packages / Overlays
     nix-vscode-extensions = {
       url = "github:nix-community/nix-vscode-extensions";
       inputs = {
@@ -50,23 +53,6 @@
       inputs = {
         nixpkgs.follows = "nixpkgs";
       };
-    };
-
-    otto-light-theme = {
-      # gitlab: fetcher throws 403 for me 😕
-      url = "git+https://gitlab.com/jomada/otto-light.git";
-      flake = false;
-    };
-
-    otto-theme = {
-      # gitlab: fetcher throws 403 for me 😕
-      url = "git+https://gitlab.com/jomada/otto.git";
-      flake = false;
-    };
-
-    zsh-tab-title = {
-      url = "github:trystan2k/zsh-tab-title";
-      flake = false;
     };
 
     llm-agents = {

@@ -12,8 +12,8 @@ in
 
   custom.programs.plasma.themes = lib.mkIf config.programs.plasma.enable {
     packages = [
-      pkgs.kde-themes.otto
-      pkgs.kde-themes.otto-light
+      pkgs.otto-theme
+      pkgs.otto-light-theme
       pkgs.whitesur-cursors
       pkgs.custom-wallpapers
       pkgs.papirus-icon-theme

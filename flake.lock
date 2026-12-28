@@ -177,36 +177,27 @@
         "type": "github"
       }
     },
-    "otto-light-theme": {
-      "flake": false,
+    "nur": {
+      "inputs": {
+        "flake-parts": [
+          "flake-parts"
+        ],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1737124347,
-        "narHash": "sha256-rlFlmkS7gH9ekYBYWr/DEvr62cAv2s/7Qx3vsOUGso0=",
-        "ref": "refs/heads/main",
-        "rev": "3ff655817ebccc2e4f27f66740235b84098a5644",
-        "revCount": 4,
-        "type": "git",
-        "url": "https://gitlab.com/jomada/otto-light.git"
+        "lastModified": 1798428585,
+        "narHash": "sha256-B2bvJnkyvSXHlnB4g+dk7MYbDnH8e9nLDlfeX7WsrNE=",
+        "owner": "nix-community",
+        "repo": "NUR",
+        "rev": "4eefe405a75a7e25dd05b860b5927487251f774c",
+        "type": "github"
       },
       "original": {
-        "type": "git",
-        "url": "https://gitlab.com/jomada/otto-light.git"
-      }
-    },
-    "otto-theme": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1737124289,
-        "narHash": "sha256-58Aqiu/umLmedGldZJMWEkk/5bs05Pl4+rrKfAs4lyA=",
-        "ref": "refs/heads/master",
-        "rev": "55a8dc6e2de4b7b2c8c171b4a36e87b71104da21",
-        "revCount": 26,
-        "type": "git",
-        "url": "https://gitlab.com/jomada/otto.git"
-      },
-      "original": {
-        "type": "git",
-        "url": "https://gitlab.com/jomada/otto.git"
+        "owner": "nix-community",
+        "repo": "NUR",
+        "type": "github"
       }
     },
     "plasma-manager": {
@@ -241,14 +232,11 @@
         "llm-agents": "llm-agents",
         "nix-vscode-extensions": "nix-vscode-extensions",
         "nixpkgs": "nixpkgs",
-        "otto-light-theme": "otto-light-theme",
-        "otto-theme": "otto-theme",
+        "nur": "nur",
         "plasma-manager": "plasma-manager",
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
-        "systems": "systems",
-        "tomorrow-theme-source": "tomorrow-theme-source",
-        "zsh-tab-title": "zsh-tab-title"
+        "systems": "systems"
       }
     },
     "rust-overlay": {
@@ -303,38 +291,6 @@
       "original": {
         "owner": "nix-systems",
         "repo": "triplet",
-        "type": "github"
-      }
-    },
-    "tomorrow-theme-source": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1657362863,
-        "narHash": "sha256-G9NOFKP9GX8lKIoHVska6xAY9AKKMenZuVkx0YgfQyA=",
-        "owner": "chriskempson",
-        "repo": "tomorrow-theme",
-        "rev": "ccf6666d888198d341b26b3a99d0bc96500ad503",
-        "type": "github"
-      },
-      "original": {
-        "owner": "chriskempson",
-        "repo": "tomorrow-theme",
-        "type": "github"
-      }
-    },
-    "zsh-tab-title": {
-      "flake": false,
-      "locked": {
-        "lastModified": 1779948282,
-        "narHash": "sha256-LJS52CXzSkL9aPzfMc/6aUbiaXRd6IvT6E2j0uxnO9w=",
-        "owner": "trystan2k",
-        "repo": "zsh-tab-title",
-        "rev": "2f49c67742faa31a889c1caa9356746857f5c289",
-        "type": "github"
-      },
-      "original": {
-        "owner": "trystan2k",
-        "repo": "zsh-tab-title",
         "type": "github"
       }
     }
