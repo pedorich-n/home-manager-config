@@ -13,28 +13,28 @@
 
   programs.plasma.fonts = {
     general = {
-      family = "Rubik";
-      pointSize = 11;
+      family = lib.mkDefault "Rubik";
+      pointSize = lib.mkDefault 11;
     };
 
     fixedWidth = {
-      family = "FiraCode Nerd Font Mono";
-      pointSize = 11;
+      family = lib.mkDefault "FiraCode Nerd Font Mono";
+      pointSize = lib.mkDefault 11;
     };
 
     small = {
-      family = "Rubik";
-      pointSize = 8;
+      family = lib.mkDefault "Rubik";
+      pointSize = lib.mkDefault 8;
     };
 
     menu = {
-      family = "Rubik";
-      pointSize = 11;
+      family = lib.mkDefault "Rubik";
+      pointSize = lib.mkDefault 11;
     };
 
     toolbar = {
-      family = "Rubik";
-      pointSize = 9;
+      family = lib.mkDefault "Rubik";
+      pointSize = lib.mkDefault 9;
     };
   };
 }

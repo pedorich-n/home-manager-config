@@ -1,7 +1,11 @@
 {
+  lib,
+  ...
+}:
+{
   programs.plasma.input = {
     keyboard = {
-      numlockOnStartup = "on";
+      numlockOnStartup = lib.mkDefault "on";
     };
   };
 }

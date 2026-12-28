@@ -1,5 +1,6 @@
 {
   config,
+  lib,
   ...
 }:
 let
@@ -11,65 +12,65 @@ in
   programs.plasma = {
     configFile = {
       "Kvantum/kvantum.kvconfig" = {
-        General.theme = "catppuccin-latte-green";
+        General.theme = lib.mkDefault "catppuccin-latte-green";
       };
 
       "kdeglobals" = {
-        General.accentColorFromWallpaper = true;
+        General.accentColorFromWallpaper = lib.mkDefault true;
       };
 
       "klassy/klassyrc" = {
         Global = {
-          LookAndFeelSet = "Catppuccin-Latte-Green";
+          LookAndFeelSet = lib.mkDefault "Catppuccin-Latte-Green";
         };
         SystemIconGeneration = {
-          KlassyDarkIconThemeInherits = "Papirus-Dark";
-          KlassyIconThemeInherits = "Papirus";
+          KlassyDarkIconThemeInherits = lib.mkDefault "Papirus-Dark";
+          KlassyIconThemeInherits = lib.mkDefault "Papirus";
         };
         ButtonColors = {
-          ButtonBackgroundColorsActive = "AccentTrafficLights";
-          ButtonBackgroundColorsInactive = "AccentTrafficLights";
-          CloseButtonIconColorActive = "AsSelected";
-          CloseButtonIconColorInactive = "AsSelected";
+          ButtonBackgroundColorsActive = lib.mkDefault "AccentTrafficLights";
+          ButtonBackgroundColorsInactive = lib.mkDefault "AccentTrafficLights";
+          CloseButtonIconColorActive = lib.mkDefault "AsSelected";
+          CloseButtonIconColorInactive = lib.mkDefault "AsSelected";
         };
 
         ButtonSizing = {
-          FullHeightButtonSpacingRight = 0;
-          FullHeightButtonWidthMarginRight = 10;
+          FullHeightButtonSpacingRight = lib.mkDefault 0;
+          FullHeightButtonWidthMarginRight = lib.mkDefault 10;
         };
 
         Windeco = {
-          ButtonIconStyle = "CairnCentered";
-          ButtonShape = "ShapeFullHeightRoundedRectangle";
-          IconSize = "IconMedium";
-          MatchTitleBarToApplicationColor = true;
-          WindowCornerRadius = 10;
+          ButtonIconStyle = lib.mkDefault "CairnCentered";
+          ButtonShape = lib.mkDefault "ShapeFullHeightRoundedRectangle";
+          IconSize = lib.mkDefault "IconMedium";
+          MatchTitleBarToApplicationColor = lib.mkDefault true;
+          WindowCornerRadius = lib.mkDefault 10;
         };
       };
     };
 
     workspace = {
-      colorScheme = "BreezeLight";
-      theme = "default"; # Breeze
+      colorScheme = lib.mkDefault "BreezeLight";
+      theme = lib.mkDefault "default"; # Breeze
       # Enabling this brings too many dependencies, see: https://github.com/nix-community/plasma-manager/blob/a4b33606111c9/modules/workspace.nix#L569
       # iconTheme = "Papirus-Light";
-      widgetStyle = "kvantum";
+      widgetStyle = lib.mkDefault "kvantum";
       windowDecorations = {
-        theme = "Klassy";
-        library = "org.kde.klassy";
+        theme = lib.mkDefault "Klassy";
+        library = lib.mkDefault "org.kde.klassy";
       };
       cursor = {
-        size = 24;
-        theme = "Qogir";
+        size = lib.mkDefault 24;
+        theme = lib.mkDefault "Qogir";
       };
-      wallpaper = wallpaperPath;
+      wallpaper = lib.mkDefault wallpaperPath;
     };
 
     kscreenlocker = {
       appearance = {
-        alwaysShowClock = true;
-        showMediaControls = true;
-        wallpaper = wallpaperPath;
+        alwaysShowClock = lib.mkDefault true;
+        showMediaControls = lib.mkDefault true;
+        wallpaper = lib.mkDefault wallpaperPath;
       };
     };
   };

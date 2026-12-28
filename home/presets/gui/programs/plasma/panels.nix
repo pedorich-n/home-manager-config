@@ -1,5 +1,9 @@
 {
-  programs.plasma.panels = [
+  lib,
+  ...
+}:
+{
+  programs.plasma.panels = lib.mkDefault [
     {
       location = "top";
       alignment = "center";

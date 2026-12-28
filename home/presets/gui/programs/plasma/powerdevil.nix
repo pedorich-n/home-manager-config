@@ -1,57 +1,61 @@
 {
+  lib,
+  ...
+}:
+{
   programs.plasma.powerdevil = {
     batteryLevels = {
-      lowLevel = 30;
-      criticalLevel = 5;
+      lowLevel = lib.mkDefault 30;
+      criticalLevel = lib.mkDefault 5;
     };
 
     AC = {
-      powerButtonAction = "sleep";
+      powerButtonAction = lib.mkDefault "sleep";
 
       autoSuspend = {
-        action = "sleep";
-        idleTimeout = 3600;
+        action = lib.mkDefault "sleep";
+        idleTimeout = lib.mkDefault 3600;
       };
 
       dimDisplay = {
-        enable = true;
-        idleTimeout = 1200;
+        enable = lib.mkDefault true;
+        idleTimeout = lib.mkDefault 1200;
       };
 
       turnOffDisplay = {
-        idleTimeout = 1800;
-        idleTimeoutWhenLocked = 20;
+        idleTimeout = lib.mkDefault 1800;
+        idleTimeoutWhenLocked = lib.mkDefault 20;
       };
     };
 
     battery = {
-      powerButtonAction = "showLogoutScreen";
-      displayBrightness = 90;
+      powerButtonAction = lib.mkDefault "showLogoutScreen";
+      displayBrightness = lib.mkDefault 90;
 
       dimDisplay = {
-        enable = true;
-        idleTimeout = 120;
+        enable = lib.mkDefault true;
+        idleTimeout = lib.mkDefault 120;
       };
 
       turnOffDisplay = {
-        idleTimeout = 300;
-        idleTimeoutWhenLocked = 20;
+        idleTimeout = lib.mkDefault 300;
+        idleTimeoutWhenLocked = lib.mkDefault 20;
       };
     };
 
     lowBattery = {
-      powerButtonAction = "showLogoutScreen";
-      displayBrightness = 70;
-      powerProfile = "powerSaving";
+      powerButtonAction = lib.mkDefault "showLogoutScreen";
+      displayBrightness = lib.mkDefault 70;
+      powerProfile = lib.mkDefault "powerSaving";
 
       dimDisplay = {
-        enable = true;
-        idleTimeout = 60;
+        enable = lib.mkDefault true;
+        idleTimeout = lib.mkDefault 60;
       };
 
       turnOffDisplay = {
-        idleTimeout = 120;
-        idleTimeoutWhenLocked = 20;
+        idleTimeout = lib.mkDefault 120;
+        idleTimeoutWhenLocked = lib.mkDefault 20;
       };
     };
   };
