@@ -14,8 +14,10 @@ in
 
       package = lib.mkPackageOption pkgs "hmd" { };
 
-      runOnSwitch = lib.mkEnableOption "Run HMD on home-manage switch" // {
+      runOnSwitch = lib.mkOption {
+        type = lib.types.bool;
         default = true;
+        description = "Run HMD automatically on home-manager switch.";
       };
     };
   };

@@ -12,6 +12,7 @@ in
     custom.secrets.plaintext = lib.mkOption {
       type = lib.types.attrsOf lib.types.anything;
       readOnly = true;
+      description = "Plaintext secrets rendered for the current configuration";
     };
   };
 

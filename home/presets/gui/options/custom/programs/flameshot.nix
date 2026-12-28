@@ -21,11 +21,13 @@ in
       package = lib.mkOption {
         type = with lib.types; nullOr package;
         default = pkgs.flameshot;
+        description = "Flameshot package to install; set to null to skip installation.";
       };
 
       settings = lib.mkOption {
         inherit (iniFormat) type;
         default = { };
+        description = "Flameshot settings written to the INI configuration file.";
       };
     };
   };

@@ -27,6 +27,7 @@ in
       root = mkOption {
         type = types.path;
         default = "${flake}/dotfiles";
+        description = "Directory containing dotfiles to link into the home directory.";
       };
     };
   };
