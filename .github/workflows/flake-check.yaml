@@ -6,7 +6,7 @@ permissions:
 
 jobs:
   nix-flake-check:
-    uses: pedorich-n/github-workflows/.github/workflows/flake-check.yaml@bb33d0ebcd13cf82f4eac46e13b5d169fd8240e9 # main
+    uses: pedorich-n/github-workflows/.github/workflows/flake-check.yaml@c1052eb166cba1aa922bd3e55aa88cdb3549ac0f # main
     with:
       app_client_id: ${{ vars.APP_CLIENT_ID }}
       app_owner: ${{ github.repository_owner }}
