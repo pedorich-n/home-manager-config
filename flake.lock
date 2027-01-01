@@ -70,11 +70,11 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1797078615,
-        "narHash": "sha256-RESmBhq17zplbkCnimvQxuFTPF/GnovPWj4+KaIESD4=",
+        "lastModified": 1798804962,
+        "narHash": "sha256-hUVHvRumMu+Aj4sdkqDWUDToIwv0DgEZfHzWE4RjYes=",
         "ref": "refs/heads/main",
-        "rev": "6480b3616f0cbb331694d6db1bee60d4f0b233db",
-        "revCount": 14,
+        "rev": "64d44f91db797628bf0ec6205374f062ee348596",
+        "revCount": 18,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
@@ -223,6 +223,21 @@
         "type": "github"
       }
     },
+    "quadlet-nix": {
+      "locked": {
+        "lastModified": 1796575557,
+        "narHash": "sha256-f/TfjgSAk5hwm/vLku7p2yYzXLBvrc8o3WuEcasPr60=",
+        "owner": "SEIAROTg",
+        "repo": "quadlet-nix",
+        "rev": "b1ab23cc9daa0e293318516fc7b85a226e2dc1e7",
+        "type": "github"
+      },
+      "original": {
+        "owner": "SEIAROTg",
+        "repo": "quadlet-nix",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "flake-parts": "flake-parts",
@@ -234,6 +249,7 @@
         "nixpkgs": "nixpkgs",
         "nur": "nur",
         "plasma-manager": "plasma-manager",
+        "quadlet-nix": "quadlet-nix",
         "rust-overlay": "rust-overlay",
         "sops-nix": "sops-nix",
         "systems": "systems"

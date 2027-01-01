@@ -1,9 +1,15 @@
 {
-
+  inputs,
+  ...
+}:
+{
   builders.homeConfigurations = {
     desktopPersonal = {
       system = "x86_64-linux";
       withSharedModules = true;
+      extraModules = [
+        inputs.quadlet-nix.homeManagerModules.quadlet
+      ];
       presets = [
         # keep-sorted start
         "ai"
