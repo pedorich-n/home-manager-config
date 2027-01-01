@@ -15,6 +15,10 @@
         sopsFile = sopsLib.mkSopsFile "git/opencode_signing.key";
         format = "binary";
       };
+      "immich-memories/env" = {
+        sopsFile = sopsLib.mkSopsFile "immich-memories/main.env";
+        format = "dotenv";
+      };
     };
   };
 }
