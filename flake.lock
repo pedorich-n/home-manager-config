@@ -70,16 +70,16 @@
     "home-manager-config-secrets": {
       "flake": false,
       "locked": {
-        "lastModified": 1798792465,
-        "narHash": "sha256-/8E6n8Sg2ctL5shstiRGhDgBIkngXaVv0B11+WZFxKQ=",
-        "ref": "refs/heads/immich-memories",
-        "rev": "9104fb9145a066de488ac5ad3b49d8bd774278f3",
+        "lastModified": 1798804962,
+        "narHash": "sha256-hUVHvRumMu+Aj4sdkqDWUDToIwv0DgEZfHzWE4RjYes=",
+        "ref": "refs/heads/main",
+        "rev": "64d44f91db797628bf0ec6205374f062ee348596",
         "revCount": 18,
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       },
       "original": {
-        "ref": "refs/heads/immich-memories",
+        "ref": "refs/heads/main",
         "type": "git",
         "url": "ssh://git@github.com/pedorich-n/home-manager-config-secrets"
       }
